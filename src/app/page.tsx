@@ -4,6 +4,7 @@ import { SeverityMark, severityMeta } from "@/components/severity-badge";
 import { EXAMPLES } from "@/lib/example";
 import { SEVERITIES } from "@/lib/engine/schema";
 import { SEVERITY_PENALTY } from "@/lib/engine/scoring";
+import { GAP_MAP_HERO_URL, jsonLdScript, WEB_APPLICATION_JSON_LD } from "@/lib/structured-data";
 
 export default function Home() {
   const featured = EXAMPLES[0];
@@ -14,6 +15,7 @@ export default function Home() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(WEB_APPLICATION_JSON_LD) }} />
       {/* Hero */}
       <section className="guides">
         <div className="page grid-12 gap-y-12 pb-20 pt-16 sm:pt-24 lg:pb-28">
@@ -34,6 +36,11 @@ export default function Home() {
               <Link href="/example" className="link text-[15px]">Read an example report</Link>
             </div>
             <p className="mt-5 text-sm text-muted">Free. No login. Every report gets a permanent link.</p>
+            <p className="mt-3 text-sm text-muted">
+              Built by Page Sands. msgdrift is the website check inside a{" "}
+              <a href={GAP_MAP_HERO_URL} className="link" target="_blank" rel="noopener noreferrer">SandsDX Gap Map</a>, the two-week audit
+              of where a company&apos;s old story still runs.
+            </p>
           </div>
         </div>
       </section>
