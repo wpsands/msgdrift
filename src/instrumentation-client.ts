@@ -17,7 +17,20 @@ import { resolveInternalFlag } from "@/lib/internal-flag";
  * mode stores nothing, so that one mark lives in localStorage, and only in
  * browsers that opted in (see src/lib/internal-flag.ts).
  */
-const key = process.env.NEXT_PUBLIC_POSTHOG_KEY ?? process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
+/**
+ * Production (msgdrift.com) always reports to the shared SandsDX project
+ * (293613), which also holds sandsdx.com, newlogogrowth.ai, pagesands.com and
+ * bravenger.com, so one dashboard covers every site. The env var is ignored
+ * there because the Vercel Marketplace install points it at a separate
+ * PostHog org. Elsewhere (previews, local) the env var still decides.
+ */
+const SANDSDX_PROJECT_TOKEN = "phc_6s8eST8kC3Q0VtpQS6h9LLICLezZthDguEsTKThOSn3";
+const PRODUCTION_HOSTS = ["msgdrift.com", "www.msgdrift.com"];
+const onProduction = typeof window !== "undefined" && PRODUCTION_HOSTS.includes(window.location.hostname);
+
+const key = onProduction
+  ? SANDSDX_PROJECT_TOKEN
+  : (process.env.NEXT_PUBLIC_POSTHOG_KEY ?? process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN);
 
 const ua = typeof navigator === "undefined" ? "" : navigator.userAgent;
 const automated = typeof navigator === "undefined" || navigator.webdriver || ua.includes("HeadlessChrome");
