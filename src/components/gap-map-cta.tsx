@@ -3,7 +3,7 @@
 import { track } from "@/lib/analytics";
 
 export const GAP_MAP_URL =
-  "https://sandsdx.com/engagements/?utm_source=msgdrift&utm_medium=referral&utm_campaign=results#gap-map";
+  "https://sandsdx.com/gap-map/?utm_source=msgdrift&utm_medium=referral&utm_campaign=results";
 
 /** Closing call to action on a drift report. Links to the SandsDX Gap Map. */
 export function GapMapCta({ example }: { example: boolean }) {
@@ -12,8 +12,8 @@ export function GapMapCta({ example }: { example: boolean }) {
       <h2 className="label col-span-12 md:col-span-3">Found drift?</h2>
       <div className="col-span-12 md:col-span-8">
         <p className="text-xl leading-relaxed">
-          The SandsDX Gap Map finds every place the old story still runs across your message, targeting, sales motion, and
-          measurement, then plans the fix with your team.
+          This report covers your website. The SandsDX Gap Map follows one priority buyer through your sales calls, target
+          accounts, and pipeline data too, then shows what to fix first and what to leave alone.
         </p>
         <a
           href={GAP_MAP_URL}
