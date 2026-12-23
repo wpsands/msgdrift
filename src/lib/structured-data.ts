@@ -9,7 +9,7 @@ export const APP_ID = "https://msgdrift.com/#software";
 
 // Hero link into sandsdx.com, using the site's utm pattern (source msgdrift, medium referral, campaign = placement).
 export const GAP_MAP_HERO_URL =
-  "https://sandsdx.com/engagements/?utm_source=msgdrift&utm_medium=referral&utm_campaign=hero#gap-map";
+  "https://sandsdx.com/gap-map/?utm_source=msgdrift&utm_medium=referral&utm_campaign=hero";
 
 export const WEB_APPLICATION_JSON_LD = {
   "@context": "https://schema.org",

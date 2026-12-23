@@ -38,12 +38,11 @@ describe("WebApplication JSON-LD", () => {
 });
 
 describe("hero link to the Gap Map", () => {
-  it("follows the msgdrift utm pattern and lands on the Gap Map card", () => {
+  it("follows the msgdrift utm pattern and lands on the Gap Map page", () => {
     const u = new URL(GAP_MAP_HERO_URL);
-    expect(u.origin + u.pathname).toBe("https://sandsdx.com/engagements/");
+    expect(u.origin + u.pathname).toBe("https://sandsdx.com/gap-map/");
     expect(u.searchParams.get("utm_source")).toBe("msgdrift");
     expect(u.searchParams.get("utm_medium")).toBe("referral");
     expect(u.searchParams.get("utm_campaign")).toBe("hero");
-    expect(u.hash).toBe("#gap-map");
   });
 });
