@@ -151,13 +151,14 @@ export default function Home() {
           </div>
           <div className="col-span-12 lg:col-span-5 lg:col-start-5">
             <p className="quote text-xl leading-relaxed">
-              I run a fractional GTM practice. The first thing I check on a new client is whether the live site still matches the
+              I run SandsDX, a go-to-market diagnostics and advisory firm. The first thing I check on a new client is whether the live site still matches the
               positioning the leadership team agreed on. It rarely does. This is the tool I built to do that check in minutes, and
               it is open source so you can run it on your own.
             </p>
             <p className="mt-5 text-[15px] leading-relaxed text-ink-2">
-              If you want someone to run this check with you and fix what it finds, that is the work{" "}
+              If your strategy changed and you want to know what buyers are still hearing, that is the work{" "}
               <a href="https://sandsdx.com/?utm_source=msgdrift&utm_medium=referral&utm_campaign=home" className="link" target="_blank" rel="noopener noreferrer">SandsDX</a> does.
+              Your team or delivery partner makes the changes.
             </p>
             <p className="mt-5 text-[15px] text-muted">Page Sands, SandsDX</p>
           </div>
